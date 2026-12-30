@@ -303,9 +303,30 @@ button {
 .hero-overlay {
   position: absolute;
   inset: 0;
+  z-index: 1;
   background:
-    linear-gradient(90deg, rgba(8, 8, 12, 0.95) 0%, rgba(8, 8, 12, 0.78) 52%, rgba(8, 8, 12, 0.88) 100%),
-    linear-gradient(180deg, rgba(8, 8, 12, 0.4) 0%, rgba(8, 8, 12, 0.92) 100%);
+    linear-gradient(90deg, rgba(8, 8, 12, 0.92) 0%, rgba(8, 8, 12, 0.68) 52%, rgba(8, 8, 12, 0.86) 100%),
+    linear-gradient(180deg, rgba(8, 8, 12, 0.35) 0%, rgba(8, 8, 12, 0.9) 100%);
+}
+
+.hero-chakra-bg {
+  position: absolute;
+  top: 50%;
+  left: 34%;
+  width: clamp(320px, 46vw, 560px);
+  height: clamp(320px, 46vw, 560px);
+  transform: translate(-50%, -50%);
+  color: rgba(59, 130, 246, 0.24);
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 0 28px rgba(30, 64, 175, 0.35));
+  animation: chakraSpin 38s linear infinite;
+}
+
+.hero-chakra-bg svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .hero-grid {
@@ -344,75 +365,31 @@ button {
   100% { box-shadow: 0 0 0 0 rgba(255, 59, 66, 0); }
 }
 
-.hero-brand-lockup {
-  display: flex;
-  align-items: center;
-  gap: 1.05rem;
-  margin-bottom: 1rem;
-}
-
-.hero-logo {
-  width: 82px;
-  height: 82px;
-  border-radius: 50%;
-  object-fit: cover;
-  flex-shrink: 0;
-  padding: 3px;
-  background: conic-gradient(#ff9933 0deg 120deg, #ffffff 120deg 240deg, #1fb81b 240deg 360deg);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), 0 0 24px rgba(255, 153, 51, 0.25);
-}
-
-.hero-title-wrap {
-  min-width: 0;
-}
-
 .hero-title {
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: clamp(2rem, 4.4vw, 3.65rem);
-  line-height: 1.06;
-  letter-spacing: -0.02em;
-  margin: 0 0 0.45rem;
+  font-size: clamp(2.15rem, 4.9vw, 4.1rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  margin: 0 0 0.55rem;
   white-space: nowrap;
 }
 
 .hero-tricolor {
-  position: relative;
   display: inline-block;
-  filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.6));
+  filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.65));
 }
 
 .tri-saffron {
   color: #ff9933;
 }
 
-.tri-mid {
-  position: relative;
-  display: inline-block;
-  isolation: isolate;
-}
-
 .tri-white {
-  position: relative;
-  z-index: 1;
   color: #ffffff;
 }
 
 .tri-green {
   color: #1fb81b;
-}
-
-.chakra-watermark {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 1.18em;
-  height: 1.18em;
-  transform: translate(-50%, -50%);
-  color: rgba(59, 130, 246, 0.34);
-  z-index: 0;
-  pointer-events: none;
-  animation: chakraSpin 26s linear infinite;
 }
 
 @keyframes chakraSpin {
@@ -421,9 +398,10 @@ button {
 }
 
 .tricolor-bar {
-  width: min(290px, 90%);
+  width: min(320px, 86%);
   height: 4px;
   border-radius: 999px;
+  margin-bottom: 1.1rem;
   background: linear-gradient(90deg, #ff9933 0%, #ff9933 33.3%, #ffffff 33.3%, #ffffff 66.6%, #18a515 66.6%, #18a515 100%);
   box-shadow: 0 2px 14px rgba(255, 153, 51, 0.25);
 }
@@ -1841,17 +1819,16 @@ button {
     padding: 2.2rem 0 2.7rem;
   }
 
-  .hero-brand-lockup {
-    gap: 0.75rem;
-  }
-
-  .hero-logo {
-    width: 60px;
-    height: 60px;
+  .hero-chakra-bg {
+    left: 50%;
+    top: 30%;
+    width: 300px;
+    height: 300px;
+    color: rgba(59, 130, 246, 0.2);
   }
 
   .hero-title {
-    font-size: clamp(1.5rem, 6.8vw, 2.05rem);
+    font-size: clamp(1.85rem, 8.8vw, 2.55rem);
     white-space: nowrap;
   }
 
