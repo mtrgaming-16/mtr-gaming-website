@@ -145,24 +145,6 @@ button {
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
-  gap: 0.28rem;
-}
-
-.tricolor-text {
-  background: linear-gradient(180deg, #ff9933 0%, #ff9933 34%, #ffffff 34%, #ffffff 66%, #18a515 66%, #18a515 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.5));
-}
-
-.chakra-sm {
-  width: 17px;
-  height: 17px;
-  flex-shrink: 0;
-  display: inline-block;
-  vertical-align: middle;
-  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.35));
 }
 
 .brand-accent {
@@ -362,28 +344,57 @@ button {
   100% { box-shadow: 0 0 0 0 rgba(255, 59, 66, 0); }
 }
 
+.hero-brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 1.05rem;
+  margin-bottom: 1rem;
+}
+
+.hero-logo {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  padding: 3px;
+  background: conic-gradient(#ff9933 0deg 120deg, #ffffff 120deg 240deg, #1fb81b 240deg 360deg);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), 0 0 24px rgba(255, 153, 51, 0.25);
+}
+
+.hero-title-wrap {
+  min-width: 0;
+}
+
 .hero-title {
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: clamp(2.35rem, 4.9vw, 4.15rem);
-  line-height: 1.08;
+  font-size: clamp(2rem, 4.4vw, 3.65rem);
+  line-height: 1.06;
   letter-spacing: -0.02em;
-  margin: 0 0 0.7rem;
+  margin: 0 0 0.45rem;
+  white-space: nowrap;
 }
 
 .hero-tricolor {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 0.16em;
-  filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.55));
+  position: relative;
+  display: inline-block;
+  filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.6));
 }
 
 .tri-saffron {
   color: #ff9933;
 }
 
+.tri-mid {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+
 .tri-white {
+  position: relative;
+  z-index: 1;
   color: #ffffff;
 }
 
@@ -391,32 +402,28 @@ button {
   color: #1fb81b;
 }
 
-.chakra-wrap {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-inline: 0.06em;
-}
-
-.chakra-hero {
-  width: 0.68em;
-  height: 0.68em;
-  display: block;
-  box-shadow: 0 0 18px rgba(255, 255, 255, 0.32), 0 0 32px rgba(0, 0, 128, 0.4);
-  border-radius: 50%;
-  animation: chakraSpin 28s linear infinite;
+.chakra-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1.18em;
+  height: 1.18em;
+  transform: translate(-50%, -50%);
+  color: rgba(59, 130, 246, 0.34);
+  z-index: 0;
+  pointer-events: none;
+  animation: chakraSpin 26s linear infinite;
 }
 
 @keyframes chakraSpin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
 }
 
 .tricolor-bar {
-  width: min(320px, 78%);
+  width: min(290px, 90%);
   height: 4px;
   border-radius: 999px;
-  margin-bottom: 1.15rem;
   background: linear-gradient(90deg, #ff9933 0%, #ff9933 33.3%, #ffffff 33.3%, #ffffff 66.6%, #18a515 66.6%, #18a515 100%);
   box-shadow: 0 2px 14px rgba(255, 153, 51, 0.25);
 }
@@ -1831,7 +1838,25 @@ button {
   }
 
   .hero {
-    padding: 2.3rem 0 2.8rem;
+    padding: 2.2rem 0 2.7rem;
+  }
+
+  .hero-brand-lockup {
+    gap: 0.75rem;
+  }
+
+  .hero-logo {
+    width: 60px;
+    height: 60px;
+  }
+
+  .hero-title {
+    font-size: clamp(1.5rem, 6.8vw, 2.05rem);
+    white-space: nowrap;
+  }
+
+  .sync-badge {
+    margin-left: 0;
   }
 
   .stats-strip {
